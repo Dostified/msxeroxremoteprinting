@@ -1,0 +1,310 @@
+<!-- Scope Wrapper & Full-Width Viewport Breakout -->
+<div class="msx-scope font-sans antialiased text-slate-300 bg-slate-950 min-h-screen">
+
+  <style>
+    /* 1. Force Full-Width Layout (Break out of WordPress theme margin boxes) */
+    .msx-scope {
+      all: initial;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+      box-sizing: border-box;
+      display: block;
+      background-color: #020617 !important;
+      color: #cbd5e1;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      position: relative;
+      left: 50% !important;
+      right: 50% !important;
+      margin-left: -50vw !important;
+      margin-right: -50vw !important;
+      padding: 0 !important;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .msx-scope *, 
+    .msx-scope *::before, 
+    .msx-scope *::after {
+      box-sizing: inherit;
+    }
+
+    /* 2. Prevent WordPress Theme Heading & Link Font Overrides */
+    .msx-scope h1, 
+    .msx-scope h2, 
+    .msx-scope h3, 
+    .msx-scope h4, 
+    .msx-scope p, 
+    .msx-scope a, 
+    .msx-scope span, 
+    .msx-scope li {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+    .msx-scope a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .msx-scope h1, .msx-scope h2, .msx-scope h3, .msx-scope p, .msx-scope ul {
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Glassmorphism Card Style */
+    .msx-scope .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+
+  <!-- External Stylesheets -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      important: '.msx-scope', // Protects Tailwind rules inside WordPress
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+
+      <!-- Brand Logo -->
+      <a href="https://msxeroxremoteprinting.dostified.com" class="flex items-center space-x-3 group">
+        <img src="https://msxeroxremoteprinting.dostified.com/wp-content/uploads/2026/10/icon.png" alt="MS Xerox Icon" class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+        <div>
+          <span class="font-extrabold text-base sm:text-xl text-white tracking-tight block leading-none">MS Xerox</span>
+          <span class="text-[10px] sm:text-xs text-blue-400 font-semibold tracking-wider uppercase">Remote Printing</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="https://msxeroxremoteprinting.dostified.com" class="hover:text-blue-400 transition-colors">Home</a>
+        <a href="https://msxeroxremoteprinting.dostified.com#features" class="hover:text-blue-400 transition-colors">Features</a>
+        <a href="https://msxeroxremoteprinting.dostified.com/privacy" class="hover:text-blue-400 transition-colors">Privacy Policy</a>
+        <a href="https://msxeroxremoteprinting.dostified.com/terms" class="text-blue-400 font-bold border-b-2 border-blue-500 pb-1">Terms of Use</a>
+      </nav>
+
+      <!-- Contact Developer Action Button -->
+      <div class="hidden sm:flex items-center space-x-4">
+        <a href="https://ig.me/m/Dostified" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-lg shadow-blue-600/30 transition-all flex items-center space-x-2">
+          <i class="fa-brands fa-instagram text-base"></i>
+          <span>Support</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="msx-mobile-menu-btn" aria-label="Toggle Navigation" class="md:hidden p-2.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus:outline-none">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="msx-mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+      <a href="https://msxeroxremoteprinting.dostified.com" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">Home</a>
+      <a href="https://msxeroxremoteprinting.dostified.com/privacy" class="block px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white">Privacy Policy</a>
+      <a href="https://msxeroxremoteprinting.dostified.com/terms" class="block px-3 py-2 rounded-lg text-blue-400 font-bold">Terms of Use</a>
+      <a href="https://ig.me/m/Dostified" target="_blank" class="block px-4 py-2.5 text-center rounded-xl bg-blue-600 text-white font-semibold">Contact Developer</a>
+    </div>
+  </header>
+
+  <!-- Terms of Use Content -->
+  <main class="py-8 sm:py-12 lg:py-20">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Document Header -->
+      <div class="text-center mb-8 sm:mb-12">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-blue-600/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <span>Legal Terms &amp; Agreement</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">Terms of Use</h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-2 sm:mt-3">Effective Date: October 4, 2026 • Version 1.0</p>
+      </div>
+
+      <!-- Main Terms Container -->
+      <div class="glass-card rounded-2xl p-5 sm:p-8 md:p-10 space-y-8 sm:space-y-10 text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed border border-slate-800">
+
+        <!-- Section 1 -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-3 sm:mb-4">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600/20 text-blue-400 text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0">1</span>
+            <span>Acceptance of Terms &amp; Purpose</span>
+          </h2>
+          <p>
+            By downloading, installing, running, or accessing the <strong>MS Xerox Remote Printing</strong> desktop dashboard, client application, web interface, or Telegram Bot Gateway, you agree to be bound by these Terms of Use ("Terms").
+          </p>
+          <p class="mt-3">
+            <strong>MS Xerox Remote Printing</strong> is a public print utility designed for Xerox centers and printing shops. It provides automated document spooling, pricing calculations, photo grid rendering, and print job queueing over secure Local Area Networks (LAN) and Cloudflare Tunnels. If you do not agree to these Terms, you must cease using the application immediately.
+          </p>
+        </section>
+
+        <!-- Section 2 -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-3 sm:mb-4">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600/20 text-blue-400 text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0">2</span>
+            <span>Software Licensing &amp; Google Authentication</span>
+          </h2>
+          <p>
+            Subject to compliance with these Terms, shop operators are granted a non-exclusive, non-transferable, revocable license to run <strong>MS Xerox Remote Printing</strong> on authorized computer hardware.
+          </p>
+          <ul class="list-disc list-inside mt-3 space-y-2 text-slate-300 pl-1 sm:pl-2">
+            <li><strong class="text-white">Google OAuth 2.0 Identity Verification:</strong> Google Sign-In is used exclusively to verify shop operator identities, associate the authenticated account with the authorized shop record, manage licensing access tiers, and secure administrative store privileges.</li>
+            <li><strong class="text-white">Google Account Data:</strong> The application may receive the authenticated Google account email address, Google user identifier, and authentication information required to complete sign-in. This information is used only for authentication, authorization, licensing, and administrative functions and is not sold or used for advertising.</li>
+            <li><strong class="text-white">Machine ID Binding:</strong> Each active license slot is cryptographically bound to a specific computer Hardware ID (Machine Guid / HWID) and shop profile.</li>
+            <li><strong class="text-white">Prohibited Actions:</strong> You may not reverse engineer, decompile, modify, lease, sublicense, redistribute, or bypass the software's license verification mechanisms.</li>
+          </ul>
+        </section>
+
+        <!-- Google User Data Notice -->
+        <section class="p-4 sm:p-6 rounded-xl bg-blue-950/30 border border-blue-800/40">
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-2 sm:mb-3">
+            <i class="fa-brands fa-google text-blue-400 text-base sm:text-lg shrink-0"></i>
+            <span>Google Account Data &amp; Limited Use</span>
+          </h2>
+          <p class="text-slate-300">
+            Google Account information is used only for the functionality described in the Privacy Policy, including authentication, shop-account identification, license verification, authorized-device management, and protected administrative access. MS Xerox Remote Printing does not sell Google user data, use it for targeted advertising, or use it for unrelated purposes.
+          </p>
+        </section>
+
+        <!-- Section 3 -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-3 sm:mb-4">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600/20 text-blue-400 text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0">3</span>
+            <span>Shop Operator Responsibilities &amp; Permitted Use</span>
+          </h2>
+          <p>
+            Shop operators, staff administrators, and users agree to use the service responsibly:
+          </p>
+          <ul class="list-disc list-inside mt-3 space-y-2 text-slate-300 pl-1 sm:pl-2">
+            <li>Ensuring connected physical printers, paper supplies, and ink/toner cartridges are properly maintained.</li>
+            <li>Reviewing and approving incoming customer print requests when manual approval modes are enabled.</li>
+            <li>Maintaining the security of their Google credentials, shop administrative privileges, and Telegram Bot access tokens.</li>
+          </ul>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="p-4 sm:p-6 rounded-xl bg-amber-950/30 border border-amber-800/40">
+          <h2 class="text-lg sm:text-xl font-bold text-amber-400 flex items-center space-x-3 mb-2 sm:mb-3">
+            <i class="fa-solid fa-triangle-exclamation text-base sm:text-lg shrink-0"></i>
+            <span>Prohibited Document Printing Policy</span>
+          </h2>
+          <p class="text-slate-200">
+            Users and shop operators agree NOT to use the software to transmit, queue, or print:
+          </p>
+          <ul class="list-disc list-inside mt-2 space-y-1.5 text-slate-300 pl-1 sm:pl-2">
+            <li>Forged currency, counterfeit government identification, or unauthorized official paperwork.</li>
+            <li>Unlawful, illegal, defamatory, threatening, or harmful content.</li>
+            <li>Copyrighted materials without explicit authorization from the rightful copyright owner.</li>
+          </ul>
+        </section>
+
+        <!-- Section 5 -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-3 sm:mb-4">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600/20 text-blue-400 text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0">5</span>
+            <span>Transient Data Handling &amp; Automatic Cleanup</span>
+          </h2>
+          <p>
+            We strictly enforce a transient data handling policy. Submitted print job files (PDFs, images, passport photo layouts) received via Local LAN, Cloudflare Tunnels, or Telegram are held temporarily only to process the print queue and are automatically deleted from memory and local storage immediately upon physical printing completion or job rejection.
+          </p>
+        </section>
+
+        <!-- Section 6 -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-3 sm:mb-4">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600/20 text-blue-400 text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0">6</span>
+            <span>Disclaimer of Warranties &amp; Limitation of Liability</span>
+          </h2>
+          <p>
+            THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED. WE DO NOT GUARANTEE UNINTERRUPTED OPERATIONAL UPTIME OR ERROR-FREE HARDWARE SPOOLING.
+          </p>
+          <p class="mt-3">
+            IN NO EVENT SHALL THE DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, CONSEQUENTIAL, OR SPECIAL DAMAGES ARISING FROM THE USE OR INABILITY TO USE THE SOFTWARE, INCLUDING HARDWARE MALFUNCTIONS, PAPER JAMS, OR NETWORK DISCONNECTIONS.
+          </p>
+        </section>
+
+        <!-- Section 7 -->
+        <section>
+          <h2 class="text-lg sm:text-xl font-bold text-white flex items-center space-x-3 mb-3 sm:mb-4">
+            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-blue-600/20 text-blue-400 text-xs sm:text-sm font-extrabold flex items-center justify-center shrink-0">7</span>
+            <span>Termination &amp; Support Contact</span>
+          </h2>
+          <p>
+            We reserve the right to suspend or revoke license access in cases of software tampering, unauthorized redistribution, or violations of these Terms.
+          </p>
+          <div class="mt-4 p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm">
+            <div class="font-bold text-white">Mukesh Saw (Developer &amp; Lead Architect)</div>
+            <div class="text-slate-400 mt-1">Instagram Support: <a href="https://ig.me/m/Dostified" target="_blank" class="text-blue-400 hover:underline">@Dostified</a></div>
+            <div class="text-slate-400 mt-1">Application: MS Xerox Remote Printing</div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800/80 py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+
+        <div class="flex items-center space-x-3">
+          <img src="https://msxeroxremoteprinting.dostified.com/wp-content/uploads/2026/10/icon.png" alt="MS Xerox Logo" class="w-8 h-8 rounded-lg">
+          <span class="text-white font-bold text-base">MS Xerox Remote Printing</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-400">
+          <a href="https://msxeroxremoteprinting.dostified.com" class="hover:text-white transition-colors">Home</a>
+          <a href="https://msxeroxremoteprinting.dostified.com/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="https://msxeroxremoteprinting.dostified.com/terms" class="text-white font-semibold">Terms of Use</a>
+          <a href="https://ig.me/m/Dostified" target="_blank" class="hover:text-white transition-colors">Developer Support</a>
+        </div>
+
+        <div class="text-xs text-slate-500">
+          Developed by <span class="text-slate-300 font-semibold">Mukesh Saw</span> (Dostified) © 2026. All rights reserved.
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const btn = document.getElementById('msx-mobile-menu-btn');
+      const menu = document.getElementById('msx-mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          menu.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+</div>
